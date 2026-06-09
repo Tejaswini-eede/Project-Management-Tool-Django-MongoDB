@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Workspace Dashboard</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #f4f6f9;
+            margin: 40px;
+            color: #333;
+        }
+
+        .flex-container {
+            display: flex;
+            gap: 40px;
+            align-items: flex-start;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            width: 320px;
+        }
+
+        form input,
+        form textarea {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+
+        .btn {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 4px;
+            text-decoration: none;
+            cursor: pointer;
+            display: inline-block;
+            width: 100%;
+            text-align: center;
+        }
+
+        .project-item {
+            background: white;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 6px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+    </style>
+</head>
+
+<body>
+    <h1>📋 Project Workspace Matrix</h1>
+    <div style="display: flex; align-items: center; gap: 15px;">
+        <p style="margin: 0;">Logged in as: <strong>{{ request.user.username }}</strong></p>
+        <form method="POST" action="{% url 'logout' %}" style="display: inline; margin: 0; padding: 0;">
+            {% csrf_token %}
+            <button type="submit"
+                style="background: none; border: none; color: #dc3545; text-decoration: underline; cursor: pointer; font-family: inherit; font-size: inherit; padding: 0;">
+                Logout
+            </button>
+        </form>
+    </div>
+    <hr style="margin-bottom: 30px; border: 1px solid #ddd;">
+
+    <div class="flex-container">
+        <!-- Project Creator Workflow -->
+        <div class="card">
+            <h3>🆕 Create New Project</h3>
+            <form method="POST">
+                {% csrf_token %}
+                <input type="text" name="name" placeholder="Project Name" required>
+                <textarea name="description" placeholder="Project Objectives Description..." rows="4"></textarea>
+                <button type="submit" class="btn">Initialize Project Space</button>
+            </form>
+        </div>
+
+        <!-- Active Board Trackers -->
+        <div .flex-1 { flex: 1; min-width: 500px; }>
+            <h2>Your Tracked Project Boards</h2>
+            {% if projects %}
+            {% for p in projects %}
+            <div class="project-item">
+                <h3>📁 {{ p.name }}</h3>
+                <p style="color:#666;">{{ p.description }}</p>
+                <a href="/project/{{ p.id_str }}/" class="btn" style="width: auto;">Open Kanban Workspace Board →</a>
+            </div>
+            {% endfor %}
+            {% else %}
+            <p>No accessible boards. Create one to initialize tracking collections.</p>
+            {% endif %}
+        </div>
+    </div>
+</body>
+
+</html>
